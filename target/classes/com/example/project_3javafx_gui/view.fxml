@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="479.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.project_3javafx_gui.Controller">
+   <center>
+      <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab fx:id="tab_vehiclemanagement" text="Vehicle Management">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <GridPane alignment="CENTER" layoutX="48.0" layoutY="30.0" prefHeight="227.0" prefWidth="504.0" vgap="10.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="148.79998779296875" minWidth="10.0" prefWidth="39.20002441406251" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="355.99997558593753" minWidth="10.0" prefWidth="355.99997558593753" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints maxHeight="60.8" minHeight="10.0" prefHeight="31.19998779296875" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="29.60001220703125" minHeight="0.0" prefHeight="29.60001220703125" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="29.400000000000006" minHeight="10.0" prefHeight="29.400000000000006" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="29.39999999999999" minHeight="10.0" prefHeight="29.39999999999999" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="License Plate" />
+                              <TextField fx:id="plateTextField" prefHeight="26.0" prefWidth="215.0" GridPane.columnIndex="1" />
+                              <Label text="Date Obtained" GridPane.rowIndex="1" />
+                              <Label text="Make" GridPane.rowIndex="2" />
+                              <Label text="Mileage" GridPane.rowIndex="3" />
+                              <Label text="Campus" GridPane.rowIndex="4" />
+                              <DatePicker fx:id="obtainDatePicker" prefHeight="26.0" prefWidth="358.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <children>
+                                    <RadioButton fx:id="rButtonFord" mnemonicParsing="false" text="FORD">
+                                       <toggleGroup>
+                                          <ToggleGroup fx:id="makeGroup" />
+                                       </toggleGroup></RadioButton>
+                                    <RadioButton fx:id="rButtonToyota" mnemonicParsing="false" text="TOYOTA" toggleGroup="$makeGroup" />
+                                    <RadioButton fx:id="rButtonChevy" mnemonicParsing="false" text="CHEVY" toggleGroup="$makeGroup" />
+                                    <RadioButton fx:id="rButtonHonda" mnemonicParsing="false" text="HONDA" toggleGroup="$makeGroup" />
+                                 </children>
+                                 <padding>
+                                    <Insets top="5.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="40.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                 <children>
+                                    <Button fx:id="b_addtofleet" mnemonicParsing="false" onAction="#handleAddToFleet" prefHeight="26.0" prefWidth="160.0" text="Add to Fleet" />
+                                    <Button fx:id="b_removefromfleet" mnemonicParsing="false" onAction="#handleDeleteFromFleet" prefHeight="26.0" prefWidth="160.0" text="Remove from Fleet" />
+                                 </children>
+                                 <padding>
+                                    <Insets top="15.0" />
+                                 </padding>
+                              </HBox>
+                              <ChoiceBox fx:id="campusChoiceBox" prefHeight="25.0" prefWidth="366.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <TextField fx:id="mileageTextField" prefHeight="25.0" prefWidth="164.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="tab_vehiclereservation" text="Vehicle Reservation">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <GridPane alignment="CENTER" layoutX="48.0" layoutY="30.0" prefHeight="227.0" prefWidth="504.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="148.79998779296875" minWidth="10.0" prefWidth="39.20002441406251" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="355.99997558593753" minWidth="10.0" prefWidth="355.99997558593753" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="60.8" minHeight="10.0" prefHeight="31.19998779296875" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="29.60001220703125" minHeight="0.0" prefHeight="29.60001220703125" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="29.400000000000006" minHeight="10.0" prefHeight="29.400000000000006" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="29.39999999999999" minHeight="10.0" prefHeight="29.39999999999999" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Beginning Date" />
+                              <Label text="Ending Date" GridPane.rowIndex="1" />
+                              <Label text="Vehicle" GridPane.rowIndex="2" />
+                              <Label text="Employee" GridPane.rowIndex="3" />
+                              <Label text="Campus" GridPane.rowIndex="4" />
+                              <DatePicker fx:id="endingDatePicker" prefHeight="26.0" prefWidth="358.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="40.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                 <children>
+                                    <Button fx:id="b_createbooking" mnemonicParsing="false" onAction="#handleBookVehicle" prefHeight="26.0" prefWidth="160.0" text="Create Booking" />
+                                    <Button fx:id="b_cancelbooking" mnemonicParsing="false" onAction="#handleCancelBooking" prefHeight="26.0" prefWidth="160.0" text="Cancel Booking" />
+                                 </children>
+                                 <padding>
+                                    <Insets top="15.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="40.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <children>
+                                    <ComboBox fx:id="cb_pickvehiclefromfleet_resevation" prefHeight="26.0" prefWidth="194.0" promptText="Choose from Fleet" />
+                                    <Button fx:id="b_loadfleetfromfile_reservation" mnemonicParsing="false" onAction="#importFile" text="Load From Text File" />
+                                 </children>
+                              </HBox>
+                              <ChoiceBox fx:id="employeeChoiceBox" prefHeight="26.0" prefWidth="194.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <DatePicker fx:id="beginningDatePicker" prefHeight="25.0" prefWidth="378.0" GridPane.columnIndex="1" />
+                              <ChoiceBox fx:id="cb_pickcampus_reservation" prefHeight="25.0" prefWidth="367.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+            <Tab fx:id="tab_vehiclereturn" text="Vehicle Return">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <GridPane layoutX="48.0" layoutY="44.0" prefHeight="200.0" prefWidth="504.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="229.60003662109375" minWidth="10.0" prefWidth="140.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="364.0" minWidth="10.0" prefWidth="364.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Ending Date" />
+                              <Label text="Vehicle" GridPane.rowIndex="1" />
+                              <Label text="New Mileage" GridPane.rowIndex="2" />
+                              <Button fx:id="b_completetrip" mnemonicParsing="false" onAction="#handleReturnVehicle" prefHeight="26.0" prefWidth="114.0" text="Complete Trip" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <GridPane.margin>
+                                    <Insets top="10.0" />
+                                 </GridPane.margin>
+                              </Button>
+                              <ComboBox fx:id="cb_pickvehiclefromfleet_return" prefHeight="26.0" prefWidth="384.0" promptText="Choose from Fleet" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <DatePicker fx:id="dp_pickendingdate_return" prefHeight="26.0" prefWidth="369.0" GridPane.columnIndex="1" />
+                              <TextField fx:id="tf_writenewmileage_return" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+            <Tab fx:id="tab_vehiclereporting" text="Vehicle Reporting">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <VBox layoutX="184.0" layoutY="64.0" prefHeight="159.0" prefWidth="232.0" spacing="30.0">
+                           <children>
+                              <ComboBox fx:id="cb_printreservations" onAction="#handleReservationPrint" prefHeight="26.0" prefWidth="248.0" promptText="                   Print Reservations" />
+                              <Button fx:id="b_printfleet" mnemonicParsing="false" onAction="#setB_printfleet" prefHeight="26.0" prefWidth="281.0" text="Print Fleet" />
+                              <ComboBox fx:id="cb_printcompletedtrips" onAction="#handleTripListPrint" prefHeight="26.0" prefWidth="292.0" promptText="               Print Completed Trips" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <TextArea fx:id="text_outputfield" prefHeight="161.0" prefWidth="600.0" BorderPane.alignment="CENTER" />
+   </bottom>
+</BorderPane>
